@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     libssl-dev \
     m4 \
     pkg-config
-RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 78c202b54f936f55f02e3237df71f8b4d2405807 && opam update
+RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard a13549b67776802dfafd26d0013d00b3ca9167db && opam update
 RUN opam option --global solver=builtin-0install
 COPY --chown=1000:1000 --link ocaml-ci-api.opam ocaml-ci-web.opam ocaml-ci.opam /src/
 WORKDIR /src

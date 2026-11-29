@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     pkg-config \
     libcapnp-dev
 RUN opam option --global solver=builtin-0install
-RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard 78c202b54f936f55f02e3237df71f8b4d2405807 && opam update
+RUN cd ~/opam-repository && git fetch -q origin master && git reset --hard a13549b67776802dfafd26d0013d00b3ca9167db && opam update
 COPY --chown=1000:1000 --link ocaml-ci.opam ocaml-ci-service.opam ocaml-ci-api.opam /src/
 WORKDIR /src
 RUN --mount=type=cache,target=/home/opam/.opam/download-cache,sharing=locked,uid=1000,gid=1000 \
