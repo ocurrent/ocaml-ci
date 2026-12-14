@@ -3,6 +3,10 @@
 val download_cache : string
 (** Location of the download cache for opam. *)
 
+val colour_env : Obuilder_spec.op list
+(** Environment forcing coloured output from opam and dune, as jobs aren't
+    attached to a TTY. *)
+
 val install_project_deps :
   opam_version:Dockerfile_opam.Opam_version.t ->
   opam_files:string list ->

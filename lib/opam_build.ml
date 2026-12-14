@@ -99,6 +99,14 @@ let rec get_root_opam_packages = function
 
 let download_cache = "opam-archives"
 
+let colour_env =
+  let open Obuilder_spec in
+  [
+    env "CLICOLOR_FORCE" "1" (* legacy, https://bixense.com/clicolors/ *);
+    env "FORCE_COLOR" "1" (* https://force-color.org/ *);
+    env "OPAMCOLOR" "always";
+  ]
+
 let install_project_deps ~opam_version ~opam_files ~selection =
   let { Selection.packages; commit; variant; only_packages; lower_bound = _ } =
     selection
@@ -194,9 +202,7 @@ let install_project_deps ~opam_version ~opam_files ~selection =
   (if Variant.arch variant |> Ocaml_version.arch_is_32bit then
      [ shell [ "/usr/bin/linux32"; "/bin/sh"; "-c" ] ]
    else [])
-  @ [ env "CLICOLOR_FORCE" "1" ] (* legacy, https://bixense.com/clicolors/ *)
-  @ [ env "FORCE_COLOR" "1" ] (* https://force-color.org/ *)
-  @ [ env "OPAMCOLOR" "always" ]
+  @ colour_env
   @ (match home_dir with
     | Some home_dir -> [ Obuilder_spec.workdir home_dir ]
     | None -> [])
