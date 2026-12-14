@@ -1,5 +1,6 @@
 (executables
  (names test)
+ (modules :standard \ test_spec)
  (libraries
   ocaml_ci
   ocaml-ci-service
@@ -19,3 +20,9 @@
   (package solver-service))
  (action
   (run ./test.exe)))
+
+(test
+ (name test_spec)
+ (package ocaml-ci-service)
+ (modules test_spec)
+ (libraries ocaml_ci obuilder-spec fmt))

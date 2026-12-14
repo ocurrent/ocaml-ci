@@ -68,7 +68,7 @@
   current_ocluster
   solver-service
   ocluster-api
-  (obuilder-spec (>= 0.7.0))
+  (obuilder-spec (and (>= 0.7.0) :with-test))
   (alcotest (and (>= 1.7.0) :with-test))
   (alcotest-lwt (and (>= 1.7.0) :with-test))
   (ansi (>= 0.6.0))
