@@ -194,7 +194,8 @@ let install_project_deps ~opam_version ~opam_files ~selection =
   (if Variant.arch variant |> Ocaml_version.arch_is_32bit then
      [ shell [ "/usr/bin/linux32"; "/bin/sh"; "-c" ] ]
    else [])
-  @ [ env "CLICOLOR_FORCE" "1" ]
+  @ [ env "CLICOLOR_FORCE" "1" ] (* legacy, https://bixense.com/clicolors/ *)
+  @ [ env "FORCE_COLOR" "1" ] (* https://force-color.org/ *)
   @ [ env "OPAMCOLOR" "always" ]
   @ (match home_dir with
     | Some home_dir -> [ Obuilder_spec.workdir home_dir ]
