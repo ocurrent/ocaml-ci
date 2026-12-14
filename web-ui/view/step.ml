@@ -711,10 +711,13 @@ module Make (M : Git_forge_intf.Forge) = struct
       in
       List.filter_map aux data |> String.concat "\n"
     in
+    (* Only drop the trailing [\r] of CRLF line endings: other whitespace,
+       leading or trailing, is significant, e.g. in diffs and indented output. *)
+    let rtrim = Astring.String.drop ~rev:true ~sat:(Astring.Char.equal '\r') in
     let process_logs data =
       Astring.String.(with_range ~len:(length data - 1)) data
       |> Astring.String.cuts ~sep:"\n"
-      |> List.map (fun l -> Astring.String.trim l |> Ansi.process ansi)
+      |> List.map (fun l -> rtrim l |> Ansi.process ansi)
       |> tabulate
     in
     let open Lwt.Infix in
