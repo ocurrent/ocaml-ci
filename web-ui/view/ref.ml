@@ -133,7 +133,7 @@ module Make (M : Git_forge_intf.Forge) = struct
       let main_ref, main_ref_info =
         Client.Ref_map.bindings refs
         |> List.find (fun (_, { Client.Repo.name; _ }) ->
-               String.equal name default_ref)
+            String.equal name default_ref)
       in
       let table_head = Common.table_head_div "Default Branch" in
       let table = table_head :: [ f main_ref_info ] in
@@ -207,10 +207,9 @@ module Make (M : Git_forge_intf.Forge) = struct
       Common.tabulate_div default_table;
     ]
     |> (fun content ->
-         if n_branches = 0 then content
-         else content @ [ Common.tabulate_div branch_table ])
+    if n_branches = 0 then content
+    else content @ [ Common.tabulate_div branch_table ])
     |> (fun content ->
-         if n_prs = 0 then content
-         else content @ [ Common.tabulate_div pr_table ])
+    if n_prs = 0 then content else content @ [ Common.tabulate_div pr_table ])
     |> Template.instance
 end

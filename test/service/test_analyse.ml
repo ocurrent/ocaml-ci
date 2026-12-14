@@ -61,12 +61,12 @@ module Analysis = struct
     let solver = Ocaml_ci.Backend_solver.v None in
     of_content ~solver ~job ~platforms ~opam_repository_commit d
     |> Lwt_result.map (fun t ->
-           {
-             opam_files = opam_files t;
-             selection_type = selection_type t;
-             selections = selections t;
-             ocamlformat_source_type = ocamlformat_source_type t;
-           })
+        {
+          opam_files = opam_files t;
+          selection_type = selection_type t;
+          selections = selections t;
+          ocamlformat_source_type = ocamlformat_source_type t;
+        })
 
   let t : t Alcotest.testable =
     Alcotest.testable (Fmt.using to_yojson Yojson.Safe.pretty_print) equal
@@ -271,7 +271,7 @@ let test_filter_packages_no_solution =
   let expected =
     Error
       (`Msg
-        {|No solution found for "example-new.dev" on any supported platform|})
+         {|No solution found for "example-new.dev" on any supported platform|})
   in
   expect_test "filter_packages_no_solution" ~project ~expected
 

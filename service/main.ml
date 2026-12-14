@@ -126,7 +126,7 @@ let main () config mode app capnp_public_address capnp_listen_address
      in
      rpc_engine_resolver
      |> Option.iter (fun r ->
-            Capability.resolve_ok r (Api_impl.make_ci ~engine));
+         Capability.resolve_ok r (Api_impl.make_ci ~engine));
      let authn = Github.authn github_auth in
      let webhook_secret = Current_github.App.webhook_secret app in
      let has_role =

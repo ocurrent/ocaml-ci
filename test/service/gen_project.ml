@@ -114,6 +114,5 @@ let dummy_package name versions =
   folder name
     (versions
     |> List.map (fun version ->
-           folder
-             (Printf.sprintf "%s.%s" name version)
-             [ file "opam" dummy_opam ]))
+        folder (Printf.sprintf "%s.%s" name version) [ file "opam" dummy_opam ])
+    )

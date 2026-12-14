@@ -50,5 +50,5 @@ let spawn_local ?solver_dir () =
   in
   solver
   |> Capnp_rpc_lwt.Capability.when_broken (fun ex ->
-         Fmt.failwith "Solver process failed: %a" Capnp_rpc.Exception.pp ex);
+      Fmt.failwith "Solver process failed: %a" Capnp_rpc.Exception.pp ex);
   solver

@@ -29,8 +29,8 @@ let mkdir dirs =
   let dirs =
     dirs
     |> List.filter_map (fun (dir, _, _) ->
-           if Fpath.is_current_dir dir then None
-           else Some (Filename.quote (Fpath.to_string dir)))
+        if Fpath.is_current_dir dir then None
+        else Some (Filename.quote (Fpath.to_string dir)))
   in
   match dirs with
   | [] -> []
@@ -45,28 +45,26 @@ let pin_opam_files ~network ?work_dir groups =
     mkdir groups
     @ (groups
       |> List.map (fun (dir, files, _) ->
-             copy files
-               ~dst:
-                 (let dir =
-                    Option.map
-                      (fun work_dir -> Fpath.( // ) work_dir dir)
-                      work_dir
-                    |> Option.value ~default:dir
-                  in
-                  Fpath.to_string dir)))
+          copy files
+            ~dst:
+              (let dir =
+                 Option.map (fun work_dir -> Fpath.( // ) work_dir dir) work_dir
+                 |> Option.value ~default:dir
+               in
+               Fpath.to_string dir)))
     @ [
         groups
         |> List.concat_map (fun (dir, _, pkgs) ->
-               pkgs
-               |> List.map (fun pkg ->
-                      let dir =
-                        Option.map
-                          (fun work_dir -> Fpath.( // ) work_dir dir)
-                          work_dir
-                        |> Option.value ~default:dir
-                      in
-                      Printf.sprintf "opam pin add -yn %s %s" pkg
-                        (Filename.quote (Fpath.to_string dir))))
+            pkgs
+            |> List.map (fun pkg ->
+                let dir =
+                  Option.map
+                    (fun work_dir -> Fpath.( // ) work_dir dir)
+                    work_dir
+                  |> Option.value ~default:dir
+                in
+                Printf.sprintf "opam pin add -yn %s %s" pkg
+                  (Filename.quote (Fpath.to_string dir))))
         |> String.concat " && \n"
         |> run ~network "%s";
       ]
@@ -78,15 +76,13 @@ let create_dune_project_files ?dune_work_dir groups =
     [
       groups
       |> List.map (fun (dir, _, _) ->
-             let dir =
-               Option.map
-                 (fun work_dir -> Fpath.( // ) work_dir dir)
-                 dune_work_dir
-               |> Option.value ~default:dir
-             in
-             Printf.sprintf "echo '(lang dune 3.0)' > %s"
-               (Filename.quote
-                  (Fpath.to_string (Fpath.( // ) dir (Fpath.v "dune-project")))))
+          let dir =
+            Option.map (fun work_dir -> Fpath.( // ) work_dir dir) dune_work_dir
+            |> Option.value ~default:dir
+          in
+          Printf.sprintf "echo '(lang dune 3.0)' > %s"
+            (Filename.quote
+               (Fpath.to_string (Fpath.( // ) dir (Fpath.v "dune-project")))))
       |> String.concat " && \n"
       |> run "%s";
     ]
@@ -120,10 +116,10 @@ let install_project_deps ~opam_version ~opam_files ~selection =
   let non_root_pkgs =
     packages
     |> List.filter (fun pkg ->
-           (not (List.mem pkg root_pkgs))
-           && not
-                (Astring.String.take ~rev:true ~sat:(( <> ) '.') pkg
-                |> String.equal "opam"))
+        (not (List.mem pkg root_pkgs))
+        && not
+             (Astring.String.take ~rev:true ~sat:(( <> ) '.') pkg
+             |> String.equal "opam"))
   in
   let compatible_root_pkgs =
     if only_packages = [] then root_pkgs else only_packages

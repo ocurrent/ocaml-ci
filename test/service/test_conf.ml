@@ -49,7 +49,7 @@ let test_platforms () =
       (true, (to_tag (`Ubuntu `Latest), OVR.v4_14, `X86_64));
     ]
     |> List.map (fun (a, (b, ov, c)) ->
-           (a, (b, OV.with_just_major_and_minor ov, c)))
+        (a, (b, OV.with_just_major_and_minor ov, c)))
   in
   List.iter
     (fun (expect, p) ->
@@ -70,7 +70,7 @@ let test_macos_platforms () =
       (false, ("macos-homebrew", OVR.v4_14, `X86_64));
     ]
     |> List.map (fun (a, (b, ov, c)) ->
-           (a, (b, OV.with_just_major_and_minor ov, c)))
+        (a, (b, OV.with_just_major_and_minor ov, c)))
   in
   List.iter
     (fun (expect, p) ->

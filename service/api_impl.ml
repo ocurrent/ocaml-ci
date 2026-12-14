@@ -83,7 +83,7 @@ let make_commit ~engine ~owner ~name hash =
            Index.get_active_refs { Ocaml_ci.Repo_id.owner; name }
            |> Index.Ref_map.bindings
            |> List.filter_map (fun (name, { Index.hash = h; _ }) ->
-                  if h = hash then Some name else None)
+               if h = hash then Some name else None)
          in
          let response, results = Service.Response.create Results.init_pointer in
          Results.refs_set_list results refs |> ignore;
@@ -93,11 +93,11 @@ let make_commit ~engine ~owner ~name hash =
          let open Commit.Status in
          release_param_caps ();
          let response, results = Service.Response.create Results.init_pointer in
-         (Index.Commit_cache.(find ~owner ~name ~hash |> get_status) |> function
-          | `Not_started -> Results.status_set results NotStarted
-          | `Pending -> Results.status_set results Pending
-          | `Failed -> Results.status_set results Failed
-          | `Passed -> Results.status_set results Passed);
+         ( Index.Commit_cache.(find ~owner ~name ~hash |> get_status) |> function
+           | `Not_started -> Results.status_set results NotStarted
+           | `Pending -> Results.status_set results Pending
+           | `Failed -> Results.status_set results Failed
+           | `Passed -> Results.status_set results Passed );
          Service.return response
 
        method message_impl _params release_param_caps =
@@ -118,7 +118,7 @@ let make_commit ~engine ~owner ~name hash =
            Index.get_active_refs { Ocaml_ci.Repo_id.owner; name }
            |> Index.Ref_map.bindings
            |> List.filter_map (fun (_, { Index.hash = h; name; _ }) ->
-                  if h = hash then Some name else None)
+               if h = hash then Some name else None)
          in
          (match active with
          | [] ->
@@ -352,38 +352,38 @@ let make_org ~engine owner =
          let arr = Results.repos_init results (List.length repos) in
          repos
          |> List.iteri (fun i name ->
-                let open Raw.Builder.RepoInfo in
-                let slot = Capnp.Array.get arr i in
-                name_set slot name;
-                let repo_id = { Ocaml_ci.Repo_id.owner; name } in
-                let refs = Index.get_active_refs repo_id in
-                let repo = Index.Aggregate.get_repo_state ~repo:repo_id in
-                let default_gref =
-                  Index.get_default_gref { Ocaml_ci.Repo_id.owner; name }
-                in
-                let default_ref =
-                  let prefix = "refs/heads/" in
-                  let open Astring in
-                  if String.is_prefix ~affix:prefix default_gref then
-                    String.with_index_range ~first:(String.length prefix)
-                      default_gref
-                  else default_gref
-                in
-                default_ref_set slot default_ref;
-                let hash, status =
-                  match Index.Ref_map.find default_gref refs with
-                  | { Index.hash; _ } ->
-                      ( hash,
-                        to_build_status
-                          Index.Commit_cache.(
-                            get_status @@ find ~owner ~name ~hash) )
-                in
-                main_hash_set slot hash;
-                main_state_set slot status;
-                let last_updated_t = main_last_updated_init slot in
-                match Index.Aggregate.get_repo_started_at repo with
-                | None -> MainLastUpdated.none_set last_updated_t
-                | Some time -> MainLastUpdated.ts_set last_updated_t time);
+             let open Raw.Builder.RepoInfo in
+             let slot = Capnp.Array.get arr i in
+             name_set slot name;
+             let repo_id = { Ocaml_ci.Repo_id.owner; name } in
+             let refs = Index.get_active_refs repo_id in
+             let repo = Index.Aggregate.get_repo_state ~repo:repo_id in
+             let default_gref =
+               Index.get_default_gref { Ocaml_ci.Repo_id.owner; name }
+             in
+             let default_ref =
+               let prefix = "refs/heads/" in
+               let open Astring in
+               if String.is_prefix ~affix:prefix default_gref then
+                 String.with_index_range ~first:(String.length prefix)
+                   default_gref
+               else default_gref
+             in
+             default_ref_set slot default_ref;
+             let hash, status =
+               match Index.Ref_map.find default_gref refs with
+               | { Index.hash; _ } ->
+                   ( hash,
+                     to_build_status
+                       Index.Commit_cache.(
+                         get_status @@ find ~owner ~name ~hash) )
+             in
+             main_hash_set slot hash;
+             main_state_set slot status;
+             let last_updated_t = main_last_updated_init slot in
+             match Index.Aggregate.get_repo_started_at repo with
+             | None -> MainLastUpdated.none_set last_updated_t
+             | Some time -> MainLastUpdated.ts_set last_updated_t time);
          Service.return response
 
        method repo_histories_impl _params release_param_caps =
@@ -424,21 +424,21 @@ let make_org ~engine owner =
          in
          repos
          |> List.iteri (fun i name ->
-                let open Raw.Builder.RepoHistory in
-                let slot = Capnp.Array.get arr i in
-                name_set slot name;
-                let default_ref =
-                  Index.Aggregate.(
-                    get_repo_default_ref @@ get_repo_state ~repo:{ owner; name })
-                in
-                let history =
-                  match default_ref with
-                  | None -> []
-                  | Some default_ref ->
-                      Index.get_build_history ~owner ~name ~gref:default_ref
-                      |> List.map (history_f default_ref)
-                in
-                ignore (history_set_list slot history));
+             let open Raw.Builder.RepoHistory in
+             let slot = Capnp.Array.get arr i in
+             name_set slot name;
+             let default_ref =
+               Index.Aggregate.(
+                 get_repo_default_ref @@ get_repo_state ~repo:{ owner; name })
+             in
+             let history =
+               match default_ref with
+               | None -> []
+               | Some default_ref ->
+                   Index.get_build_history ~owner ~name ~gref:default_ref
+                   |> List.map (history_f default_ref)
+             in
+             ignore (history_set_list slot history));
          Service.return response
      end
 
@@ -489,9 +489,9 @@ let make_ci ~engine =
          let arr = Results.orgs_init results (List.length orgs) in
          orgs
          |> List.iteri (fun i (name, repo_count) ->
-                let open Raw.Builder.OrgInfo in
-                let slot = Capnp.Array.get arr i in
-                name_set slot name;
-                number_repos_set_exn slot repo_count);
+             let open Raw.Builder.OrgInfo in
+             let slot = Capnp.Array.get arr i in
+             name_set slot name;
+             number_repos_set_exn slot repo_count);
          Service.return response
      end
