@@ -64,18 +64,18 @@ let fmt_spec ~base ~ocamlformat_source ~selection =
           Option.value ~default:commit (commit_from_ocamlformat_source source)
         in
         let network = [ "host" ] in
-        [
-          user_unix ~uid:1000 ~gid:1000;
-          run ~network ~cache
-            "cd ~/opam-repository && (git cat-file -e %s || git fetch origin \
-             master) && git reset -q --hard %s && git log --no-decorate -n1 \
-             --oneline && opam update -u"
-            commit commit;
-          run ~network ~cache "opam depext -i dune";
-          (* Necessary in case current compiler < 4.08 *)
-          (* Not necessarily the dune version used by the project *)
-          workdir "/src";
-        ]
+        (user_unix ~uid:1000 ~gid:1000 :: Opam_build.colour_env)
+        @ [
+            run ~network ~cache
+              "cd ~/opam-repository && (git cat-file -e %s || git fetch origin \
+               master) && git reset -q --hard %s && git log --no-decorate -n1 \
+               --oneline && opam update -u"
+              commit commit;
+            run ~network ~cache "opam depext -i dune";
+            (* Necessary in case current compiler < 4.08 *)
+            (* Not necessarily the dune version used by the project *)
+            workdir "/src";
+          ]
         @ install_ocamlformat source
         @ [
             copy [ "." ] ~dst:"/src/";
@@ -133,8 +133,8 @@ let opam_dune_lint_spec ~base ~opam_files ~selection =
 let opam_lint_spec ~base ~opam_files =
   let open Obuilder_spec in
   stage ~from:base
-    [
-      user_unix ~uid:1000 ~gid:1000;
+  @@ (user_unix ~uid:1000 ~gid:1000 :: Opam_build.colour_env)
+  @ [
       workdir "src";
       copy [ "./" ] ~dst:"./";
       run "opam lint %s" (String.concat " " opam_files);
