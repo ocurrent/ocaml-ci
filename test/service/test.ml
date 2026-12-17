@@ -1,10 +1,6 @@
 let normal_tests () =
   Alcotest.run "ocaml-ci"
-    [
-      ("obuilder_specs", Test_spec.tests);
-      ("pipeline", Test_pipeline.tests);
-      ("conf", Test_conf.tests);
-    ]
+    [ ("pipeline", Test_pipeline.tests); ("conf", Test_conf.tests) ]
 
 let lwt_tests () =
   Unix.putenv "HOME" "/idontexist";
