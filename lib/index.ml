@@ -364,7 +364,7 @@ let get_commit_message ~repo ~hash =
     get_active_refs repo
     |> Ref_map.bindings
     |> List.filter_map (fun (_, { hash = h; message; _ }) ->
-           if h = hash then Some message else None)
+        if h = hash then Some message else None)
   in
   match results with
   | [] ->

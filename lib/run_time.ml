@@ -220,7 +220,7 @@ module TimeList = struct
     let sorted_steps =
       ts
       |> List.map (fun ts ->
-             TimeInfo.total @@ TimeInfo.of_timestamp ~build_created_at ts)
+          TimeInfo.total @@ TimeInfo.of_timestamp ~build_created_at ts)
       |> List.sort (fun x y -> Float.compare x y |> Int.neg)
     in
     Option.value ~default:0. (List.nth_opt sorted_steps 0)

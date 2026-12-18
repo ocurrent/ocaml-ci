@@ -74,9 +74,9 @@ module CI = struct
        let open Raw.Reader.OrgInfo in
        Results.orgs_get_list result
        |> List.map (fun slot ->
-              let name = name_get slot in
-              let number_repos = number_repos_get slot in
-              { name; number_repos })
+           let name = name_get slot in
+           let number_repos = number_repos_get slot in
+           { name; number_repos })
 end
 
 module Org = struct
@@ -111,20 +111,20 @@ module Org = struct
     let request = Capability.Request.create_no_args () in
     Capability.call_for_value t method_id request
     |> Lwt_result.map (fun result ->
-           Results.repos_get_list result
-           |> List.map @@ fun repo ->
-              let open Raw.Reader.RepoInfo in
-              let name = name_get repo in
-              let default_ref = default_ref_get repo in
-              let main_status = main_state_get repo in
-              let main_hash = main_hash_get repo in
-              let main_last_updated =
-                let time = main_last_updated_get repo in
-                match MainLastUpdated.get time with
-                | MainLastUpdated.None | MainLastUpdated.Undefined _ -> None
-                | MainLastUpdated.Ts v -> Some v
-              in
-              { name; main_status; main_hash; main_last_updated; default_ref })
+        Results.repos_get_list result
+        |> List.map @@ fun repo ->
+           let open Raw.Reader.RepoInfo in
+           let name = name_get repo in
+           let default_ref = default_ref_get repo in
+           let main_status = main_state_get repo in
+           let main_hash = main_hash_get repo in
+           let main_last_updated =
+             let time = main_last_updated_get repo in
+             match MainLastUpdated.get time with
+             | MainLastUpdated.None | MainLastUpdated.Undefined _ -> None
+             | MainLastUpdated.Ts v -> Some v
+           in
+           { name; main_status; main_hash; main_last_updated; default_ref })
 
   let repo_histories t =
     let open Raw.Client.Org.RepoHistories in
@@ -134,29 +134,29 @@ module Org = struct
        let open Raw.Reader.RepoHistory in
        Results.histories_get_list histories
        |> List.map (fun repo_slot ->
-              let repo_name = name_get repo_slot in
-              let history =
-                history_get_list repo_slot
-                |> List.map (fun ref_slot ->
-                       let open Raw.Reader.RefInfo in
-                       let gref = ref_get ref_slot in
-                       let hash = hash_get ref_slot in
-                       let status = status_get ref_slot in
-                       let started = started_at_get ref_slot in
-                       let started_at =
-                         match StartedAt.get started with
-                         | StartedAt.None | Undefined _ -> None
-                         | StartedAt.Ts v -> Some v
-                       in
-                       let time = ran_for_get ref_slot in
-                       let ran_for =
-                         match RanFor.get time with
-                         | RanFor.None | RanFor.Undefined _ -> None
-                         | RanFor.Ts v -> Some v
-                       in
-                       { gref; hash; status; started_at; ran_for })
-              in
-              (repo_name, history))
+           let repo_name = name_get repo_slot in
+           let history =
+             history_get_list repo_slot
+             |> List.map (fun ref_slot ->
+                 let open Raw.Reader.RefInfo in
+                 let gref = ref_get ref_slot in
+                 let hash = hash_get ref_slot in
+                 let status = status_get ref_slot in
+                 let started = started_at_get ref_slot in
+                 let started_at =
+                   match StartedAt.get started with
+                   | StartedAt.None | Undefined _ -> None
+                   | StartedAt.Ts v -> Some v
+                 in
+                 let time = ran_for_get ref_slot in
+                 let ran_for =
+                   match RanFor.get time with
+                   | RanFor.None | RanFor.Undefined _ -> None
+                   | RanFor.Ts v -> Some v
+                 in
+                 { gref; hash; status; started_at; ran_for })
+           in
+           (repo_name, history))
 end
 
 module Repo = struct
@@ -251,23 +251,23 @@ module Repo = struct
        let open Raw.Reader.RefInfo in
        Results.refs_get_list history
        |> List.map (fun slot ->
-              let hash = hash_get slot in
-              let status = status_get slot in
-              let started = started_at_get slot in
-              let started_at =
-                match StartedAt.get started with
-                | StartedAt.None | Undefined _ -> None
-                | StartedAt.Ts v -> Some v
-              in
-              let message = message_get slot in
-              let name = name_get slot in
-              let time = ran_for_get slot in
-              let ran_for =
-                match RanFor.get time with
-                | RanFor.None | RanFor.Undefined _ -> None
-                | RanFor.Ts v -> Some v
-              in
-              { gref; hash; status; started_at; message; name; ran_for })
+           let hash = hash_get slot in
+           let status = status_get slot in
+           let started = started_at_get slot in
+           let started_at =
+             match StartedAt.get started with
+             | StartedAt.None | Undefined _ -> None
+             | StartedAt.Ts v -> Some v
+           in
+           let message = message_get slot in
+           let name = name_get slot in
+           let time = ran_for_get slot in
+           let ran_for =
+             match RanFor.get time with
+             | RanFor.None | RanFor.Undefined _ -> None
+             | RanFor.Ts v -> Some v
+           in
+           { gref; hash; status; started_at; message; name; ran_for })
 end
 
 module Commit = struct
@@ -286,37 +286,37 @@ module Commit = struct
     |> Lwt_result.map @@ fun jobs ->
        Results.jobs_get_list jobs
        |> List.map (fun job ->
-              let open Raw.Reader.JobInfo in
-              let variant = variant_get job in
-              let state = state_get job in
-              let outcome = State.get state in
-              let queued_at = queued_at_get job in
-              let queued_at =
-                match QueuedAt.get queued_at with
-                | QueuedAt.None | Undefined _ -> None
-                | QueuedAt.Ts v -> Some v
-              in
-              let started_at = started_at_get job in
-              let started_at =
-                match StartedAt.get started_at with
-                | StartedAt.None | Undefined _ -> None
-                | StartedAt.Ts v -> Some v
-              in
-              let finished_at = finished_at_get job in
-              let finished_at =
-                match FinishedAt.get finished_at with
-                | FinishedAt.None | Undefined _ -> None
-                | FinishedAt.Ts v -> Some v
-              in
-              let is_experimental = is_experimental_get job in
-              {
-                variant;
-                outcome;
-                queued_at;
-                started_at;
-                finished_at;
-                is_experimental;
-              })
+           let open Raw.Reader.JobInfo in
+           let variant = variant_get job in
+           let state = state_get job in
+           let outcome = State.get state in
+           let queued_at = queued_at_get job in
+           let queued_at =
+             match QueuedAt.get queued_at with
+             | QueuedAt.None | Undefined _ -> None
+             | QueuedAt.Ts v -> Some v
+           in
+           let started_at = started_at_get job in
+           let started_at =
+             match StartedAt.get started_at with
+             | StartedAt.None | Undefined _ -> None
+             | StartedAt.Ts v -> Some v
+           in
+           let finished_at = finished_at_get job in
+           let finished_at =
+             match FinishedAt.get finished_at with
+             | FinishedAt.None | Undefined _ -> None
+             | FinishedAt.Ts v -> Some v
+           in
+           let is_experimental = is_experimental_get job in
+           {
+             variant;
+             outcome;
+             queued_at;
+             started_at;
+             finished_at;
+             is_experimental;
+           })
 
   let refs t =
     let open Raw.Client.Commit.Refs in
@@ -331,13 +331,13 @@ module Commit = struct
     let open Raw.Client.Commit.Status in
     let request = Capability.Request.create_no_args () in
     Capability.call_for_value t method_id request
-    >>= (Results.status_get >> function
-         | NotStarted -> Ok `Not_started
-         | Passed -> Ok `Passed
-         | Failed -> Ok `Failed
-         | Pending -> Ok `Pending
-         | Undefined i ->
-             Error (`Msg (Fmt.str "client.states: undefined state %d" i)))
+    >>= ( Results.status_get >> function
+          | NotStarted -> Ok `Not_started
+          | Passed -> Ok `Passed
+          | Failed -> Ok `Failed
+          | Pending -> Ok `Pending
+          | Undefined i ->
+              Error (`Msg (Fmt.str "client.states: undefined state %d" i)) )
 
   let message t =
     let open Raw.Client.Commit.Message in

@@ -12,16 +12,16 @@ let list_errors ~ok errs =
   in
   Error
     (`Msg
-      (match groups with
-      | [] -> "No builds at all!"
-      | [ (msg, _) ] when ok = 0 ->
-          msg (* Everything failed with the same error *)
-      | [ (msg, ls) ] ->
-          Fmt.str "%a failed: %s" Fmt.(list ~sep:(any ", ") string) ls msg
-      | _ ->
-          (* Multiple error messages; just list everything that failed. *)
-          let pp_label f (_, l) = Fmt.string f l.Build_info.label in
-          Fmt.str "%a failed" Fmt.(list ~sep:(any ", ") pp_label) errs))
+       (match groups with
+       | [] -> "No builds at all!"
+       | [ (msg, _) ] when ok = 0 ->
+           msg (* Everything failed with the same error *)
+       | [ (msg, ls) ] ->
+           Fmt.str "%a failed: %s" Fmt.(list ~sep:(any ", ") string) ls msg
+       | _ ->
+           (* Multiple error messages; just list everything that failed. *)
+           let pp_label f (_, l) = Fmt.string f l.Build_info.label in
+           Fmt.str "%a failed" Fmt.(list ~sep:(any ", ") pp_label) errs))
 
 let summarise results =
   results
@@ -104,12 +104,12 @@ let docker_specs ~analysis =
           let builds s =
             Selection.filter_duplicate_opam_versions s
             |> List.map (fun selection ->
-                   let label =
-                     if selection.Selection.lower_bound then
-                       Variant.lower_bound_label
-                     else Variant.to_string selection.Selection.variant
-                   in
-                   Spec.opam ~label ~selection ~analysis `Build)
+                let label =
+                  if selection.Selection.lower_bound then
+                    Variant.lower_bound_label
+                  else Variant.to_string selection.Selection.variant
+                in
+                Spec.opam ~label ~selection ~analysis `Build)
           in
           let lint = Spec.lint_specs ~analysis selections in
           lint @ builds selections)

@@ -104,10 +104,8 @@ let switch_type ~platforms requested_ocaml_version =
   let has_exact_match =
     platforms
     |> List.exists (fun (_, (vars : Ocaml_ci_api.Worker.Vars.t)) ->
-           let platform_version =
-             Ocaml_version.of_string_exn vars.ocaml_version
-           in
-           Ocaml_version.equal platform_version requested_ocaml_version)
+        let platform_version = Ocaml_version.of_string_exn vars.ocaml_version in
+        Ocaml_version.equal platform_version requested_ocaml_version)
   in
   if has_exact_match then Base
   else

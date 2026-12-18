@@ -161,8 +161,8 @@ module Analysis = struct
       (fun (v, _) -> Variant.arch v == `X86_64 && Variant.os v == `linux)
       platforms
     |> List.sort (fun (v0, _) (v1, _) ->
-           Ocaml_version.compare (Variant.ocaml_version v0)
-             (Variant.ocaml_version v1))
+        Ocaml_version.compare (Variant.ocaml_version v0)
+          (Variant.ocaml_version v1))
 
   let of_content ~solver ~job ~platforms ~opam_repository_commit src =
     let opam_files = Content.opam_files src in
@@ -188,16 +188,16 @@ module Analysis = struct
       Lwt_result.fail (`Msg "No top-level opam files found!")
     else
       (match Content.dir_type src with
-      | `Opam_monorepo builds ->
-          lwt_result_list_mapm builds ~f:(fun info ->
-              Opam_monorepo.selection ~info ~solve ~platforms)
-          |> Lwt_result.map (fun l -> `Opam_monorepo l)
-      | `Ocaml_repo ->
-          let root_pkgs = Content.root_pkgs src in
-          let pinned_pkgs = Content.pinned_pkgs src in
-          Lwt_result.map
-            (fun selections -> `Opam_build selections)
-            (solve ~root_pkgs ~pinned_pkgs ~platforms))
+        | `Opam_monorepo builds ->
+            lwt_result_list_mapm builds ~f:(fun info ->
+                Opam_monorepo.selection ~info ~solve ~platforms)
+            |> Lwt_result.map (fun l -> `Opam_monorepo l)
+        | `Ocaml_repo ->
+            let root_pkgs = Content.root_pkgs src in
+            let pinned_pkgs = Content.pinned_pkgs src in
+            Lwt_result.map
+              (fun selections -> `Opam_build selections)
+              (solve ~root_pkgs ~pinned_pkgs ~platforms))
       >>!= fun selections ->
       let r =
         { opam_files; ocamlformat; selections; opam_dune_lint_selections }

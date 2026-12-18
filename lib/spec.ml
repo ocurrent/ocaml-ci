@@ -40,9 +40,9 @@ let lint_specs ~analysis selections =
         && not x.lower_bound)
       selections
     |> List.sort (fun x y ->
-           Ocaml_version.compare
-             (Variant.ocaml_version x.Selection.variant)
-             (Variant.ocaml_version y.variant))
+        Ocaml_version.compare
+          (Variant.ocaml_version x.Selection.variant)
+          (Variant.ocaml_version y.variant))
   in
   let lint_doc = List.hd sorted_linux_x86_64_selections in
   let lint_fmt =

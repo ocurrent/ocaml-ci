@@ -343,9 +343,9 @@ module Make (M : Git_forge_intf.Forge) = struct
     let ts =
       history
       |> List.filter_map (fun { Client.Org.started_at; _ } ->
-             match started_at with
-             | None -> None
-             | Some v -> if Float.equal v 0. then None else Some v)
+          match started_at with
+          | None -> None
+          | Some v -> if Float.equal v 0. then None else Some v)
     in
     match ts with
     | [] -> 0.

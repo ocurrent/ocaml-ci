@@ -63,35 +63,34 @@ module Content = struct
   let handle_opam_files ~job ~root_pkgs ~pinned_pkgs =
     pinned_pkgs
     |> List.iter (fun (name, contents) ->
-           check_opam_version name (OpamFile.OPAM.read_from_string contents));
+        check_opam_version name (OpamFile.OPAM.read_from_string contents));
     let pin_depends =
       root_pkgs
       |> List.map (fun (name, contents) ->
-             let opam =
-               try OpamFile.OPAM.read_from_string contents
-               with ex ->
-                 Fmt.failwith "Invalid opam file %S: %a" name Fmt.exn ex
-             in
-             check_opam_version name opam;
-             let pin_depends = OpamFile.OPAM.pin_depends opam in
-             pin_depends
-             |> List.map (fun (pkg, url) ->
-                    Current.Job.log job "%s: found pin-depends: %s -> %s" name
-                      (OpamPackage.to_string pkg)
-                      (OpamUrl.to_string url);
-                    (name, pkg, url)))
+          let opam =
+            try OpamFile.OPAM.read_from_string contents
+            with ex -> Fmt.failwith "Invalid opam file %S: %a" name Fmt.exn ex
+          in
+          check_opam_version name opam;
+          let pin_depends = OpamFile.OPAM.pin_depends opam in
+          pin_depends
+          |> List.map (fun (pkg, url) ->
+              Current.Job.log job "%s: found pin-depends: %s -> %s" name
+                (OpamPackage.to_string pkg)
+                (OpamUrl.to_string url);
+              (name, pkg, url)))
       |> List.concat
     in
     pin_depends
     |> Lwt_list.map_s (fun (root_pkg, pkg, url) ->
-           Lwt.catch
-             (fun () ->
-               Pin_depends.get_opam ~job ~pkg url >|= fun contents ->
-               (OpamPackage.to_string pkg, contents))
-             (function
-               | Failure msg ->
-                   Fmt.failwith "%s (processing pin-depends in %s)" msg root_pkg
-               | ex -> Lwt.fail ex))
+        Lwt.catch
+          (fun () ->
+            Pin_depends.get_opam ~job ~pkg url >|= fun contents ->
+            (OpamPackage.to_string pkg, contents))
+          (function
+            | Failure msg ->
+                Fmt.failwith "%s (processing pin-depends in %s)" msg root_pkg
+            | ex -> Lwt.fail ex))
 
   let get_all_pinned_pkgs job opam_files dir =
     let src = Fpath.to_string dir in
